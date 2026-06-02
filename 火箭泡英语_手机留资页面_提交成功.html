@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>火箭泡英语｜免费英语水平测评预约</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: #f5f8ff;
+      color: #1f2937;
+    }
+    .page { max-width: 430px; margin: 0 auto; min-height: 100vh; background: #ffffff; }
+    .hero {
+      padding: 28px 22px 24px;
+      background: linear-gradient(160deg, #1f5cff, #00a3ff);
+      color: #fff;
+      border-radius: 0 0 28px 28px;
+    }
+    .tag {
+      display: inline-block; padding: 6px 10px; border-radius: 999px;
+      background: rgba(255,255,255,.18); font-size: 13px; margin-bottom: 14px;
+    }
+    h1 { font-size: 28px; line-height: 1.25; margin: 0 0 12px; font-weight: 800; }
+    .sub { font-size: 15px; line-height: 1.6; opacity: .95; margin: 0; }
+    .benefits { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 18px; }
+    .benefit {
+      background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.22);
+      border-radius: 14px; padding: 10px; font-size: 13px; line-height: 1.4;
+    }
+    .section { padding: 20px 18px; }
+    .card {
+      background: #fff; border-radius: 22px; padding: 18px;
+      box-shadow: 0 10px 30px rgba(31, 92, 255, .12);
+      margin-top: -18px; position: relative; z-index: 2;
+    }
+    .form-title { font-size: 20px; font-weight: 800; margin: 0 0 6px; }
+    .form-note { font-size: 13px; color: #6b7280; margin: 0 0 18px; line-height: 1.5; }
+    label { display: block; font-size: 14px; font-weight: 700; margin: 16px 0 8px; }
+    input, select, textarea {
+      width: 100%; border: 1px solid #d7deea; border-radius: 14px;
+      padding: 13px 14px; font-size: 15px; outline: none; background: #fbfcff;
+    }
+    textarea { min-height: 80px; resize: vertical; }
+    .chips { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+    .chip { position: relative; margin: 0; }
+    .chip input { position: absolute; opacity: 0; }
+    .chip span {
+      display: block; text-align: center; padding: 11px 8px; border-radius: 14px;
+      border: 1px solid #d7deea; background: #fbfcff; font-size: 14px;
+    }
+    .chip input:checked + span {
+      background: #e9f2ff; border-color: #1f5cff; color: #1f5cff; font-weight: 800;
+    }
+    .btn {
+      width: 100%; margin-top: 22px; border: none; border-radius: 18px; padding: 16px;
+      background: linear-gradient(160deg, #ff7a1a, #ffb000);
+      color: #fff; font-size: 18px; font-weight: 900;
+      box-shadow: 0 12px 24px rgba(255, 122, 26, .28);
+    }
+    .safe { font-size: 12px; color: #8a94a6; text-align: center; line-height: 1.5; margin-top: 12px; }
+    .steps { padding: 8px 18px 24px; }
+    .steps h2 { font-size: 18px; margin: 6px 0 14px; }
+    .step { display: flex; gap: 12px; margin: 12px 0; align-items: flex-start; }
+    .num {
+      width: 28px; height: 28px; border-radius: 50%; background: #e9f2ff; color: #1f5cff;
+      display: flex; align-items: center; justify-content: center; font-weight: 800; flex: none;
+    }
+    .step b { display: block; font-size: 15px; margin-bottom: 3px; }
+    .step p { margin: 0; font-size: 13px; color: #6b7280; line-height: 1.5; }
+    .footer { padding: 16px 18px 28px; color: #8a94a6; font-size: 12px; text-align: center; }
+    .required { color: #ff5a1f; }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="hero">
+      <div class="tag">3-18+岁都可预约｜在线英语测评</div>
+      <h1>领取孩子英语水平测评<br>+ 外教体验课</h1>
+      <p class="sub">填写信息后，课程顾问将联系您，安排适合孩子年龄和水平的在线测评，并推荐合适课程级别。</p>
+      <div class="benefits">
+        <div class="benefit">外教<br>全英文互动课堂</div>
+        <div class="benefit">剑桥体系<br>KET/PET衔接</div>
+        <div class="benefit">在线测评<br>判断当前水平</div>
+        <div class="benefit">试听后<br>生成学习建议</div>
+      </div>
+    </section>
+
+    <section class="section">
+      <form class="card" onsubmit="return showSuccessMessage(event)">
+        <h2 class="form-title">免费预约测评</h2>
+        <p class="form-note">仅需30秒填写，提交后我们会尽快联系您安排测评与试听。</p>
+
+        <label>家长称呼 <span class="required">*</span></label>
+        <input type="text" placeholder="例如：李妈妈 / 王爸爸" required />
+
+        <label>微信号或手机号 <span class="required">*</span></label>
+        <input type="text" placeholder="请填写方便联系的微信或手机号" required />
+
+        <label>孩子年龄段 <span class="required">*</span></label>
+        <select required>
+          <option value="">请选择孩子年龄段</option>
+          <option>3-6岁｜英语启蒙</option>
+          <option>7-9岁｜基础提升</option>
+          <option>10-12岁｜剑桥/KET/PET衔接</option>
+          <option>13-15岁｜中学英语/备考</option>
+          <option>16-18岁｜雅思/托福/升学</option>
+          <option>18岁以上｜成人口语/雅思托福</option>
+        </select>
+
+        <label>想重点提升哪方面？ <span class="required">*</span></label>
+        <div class="chips">
+          <label class="chip"><input type="checkbox" name="goal"><span>英语启蒙</span></label>
+          <label class="chip"><input type="checkbox" name="goal"><span>开口表达</span></label>
+          <label class="chip"><input type="checkbox" name="goal"><span>听力口语</span></label>
+          <label class="chip"><input type="checkbox" name="goal"><span>剑桥考试</span></label>
+          <label class="chip"><input type="checkbox" name="goal"><span>雅思/托福</span></label>
+          <label class="chip"><input type="checkbox" name="goal"><span>长期规划</span></label>
+        </div>
+
+        <label>孩子目前英语基础</label>
+        <select>
+          <option value="">请选择当前基础</option>
+          <option>零基础</option>
+          <option>会一些单词</option>
+          <option>能简单交流</option>
+          <option>有系统学习经历</option>
+          <option>已参加过剑桥/KET/PET考试</option>
+          <option>准备雅思/托福</option>
+        </select>
+
+        <label>希望试听时间</label>
+        <select>
+          <option value="">请选择方便试听的时间</option>
+          <option>工作日18:00-20:00</option>
+          <option>工作日20:00以后</option>
+          <option>周六</option>
+          <option>周日</option>
+          <option>都可以安排</option>
+        </select>
+
+        <label>其他情况（选填）</label>
+        <textarea placeholder="例如：准备考KET、想提升口语、上过外教课、国际学校衔接等"></textarea>
+
+        <button class="btn" type="submit">立即领取免费测评</button>
+        <p class="safe">提交即表示您同意课程顾问通过微信/电话联系您，用于安排测评与试听。</p>
+      
+<div id="successMessage" style="display:none; margin-top:16px; color:#1f5cff; font-weight:700; text-align:center;">提交成功，我们会尽快联系您安排测评和试听！</div>
+<script>
+function showSuccessMessage(event) {
+  event.preventDefault();
+  document.getElementById('successMessage').style.display = 'block';
+  return false;
+}
+</script>
+</form>
+    </section>
+
+    <section class="steps">
+      <h2>预约后流程</h2>
+      <div class="step"><div class="num">1</div><div><b>课程顾问联系</b><p>了解孩子年龄、基础和学习目标。</p></div></div>
+      <div class="step"><div class="num">2</div><div><b>安排在线水平测评</b><p>根据测评结果判断当前英语水平和课程级别。</p></div></div>
+      <div class="step"><div class="num">3</div><div><b>预约外教试听课</b><p>体验外教全英文互动课堂。</p></div></div>
+      <div class="step"><div class="num">4</div><div><b>生成学习建议</b><p>试听后给出课程级别、学习路径和课时建议。</p></div></div>
+    </section>
+
+    <footer class="footer">火箭泡英语｜在线外教英语课程</footer>
+  </main>
+</body>
+</html>
